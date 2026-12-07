@@ -14,6 +14,11 @@ All notable changes to this project will be documented in this file.
 - Updated python to version 3.15.2.
 - Updated zlib to version 1.4.
 
+### Fixed
+
+- GNU package downloads are first attempted from the [GNU FTP Mirror](https://ftpmirror.gnu.org) and if that fails,
+directly from the global [GNU FTP Server](https://ftp.gnu.org).
+
 [260716](https://github.com/FreddieChopin/bleeding-edge-toolchain/compare/260714...260716)
 ------------------------------------------------------------------------------------------
 

@@ -76,6 +76,7 @@ zlib="zlib-${zlibVersion}"
 zlibArchive="${zlib}.tar.gz"
 
 gnuMirror="https://ftpmirror.gnu.org"
+gnuFallbackMirror="https://ftp.gnu.org/gnu"
 pkgversion="bleeding-edge-toolchain"
 target="arm-none-eabi"
 package="${target}-${gcc}-$(date +'%y%m%d')"
@@ -785,23 +786,23 @@ download() {
 		exit "${ret}"
 	fi
 }
-download "${binutilsArchive}" "${gnuMirror}/binutils/${binutilsArchive}"
+download "${binutilsArchive}" "${gnuMirror}/binutils/${binutilsArchive}" "${gnuFallbackMirror}/binutils/${binutilsArchive}"
 download "${expatArchive}" "https://github.com/libexpat/libexpat/releases/download/$(echo "R_${expatVersion}" | sed 's/\./_/g')/${expatArchive}"
 if [ "${gccVersion#*-}" = "${gccVersion}" ]; then
-	download "${gccArchive}" "${gnuMirror}/gcc/${gcc}/${gccArchive}"
+	download "${gccArchive}" "${gnuMirror}/gcc/${gcc}/${gccArchive}" "${gnuFallbackMirror}/gcc/${gcc}/${gccArchive}"
 else
 	download "${gccArchive}" "https://gcc.gnu.org/pub/gcc/snapshots/${gccVersion}/${gccArchive}"
 fi
 if [ "${skipGdb}" = "n" ]; then
-	download "${gdbArchive}" "${gnuMirror}/gdb/${gdbArchive}"
+	download "${gdbArchive}" "${gnuMirror}/gdb/${gdbArchive}" "${gnuFallbackMirror}/gdb/${gdbArchive}"
 fi
-download "${gmpArchive}" "${gnuMirror}/gmp/${gmpArchive}"
+download "${gmpArchive}" "${gnuMirror}/gmp/${gmpArchive}" "${gnuFallbackMirror}/gmp/${gmpArchive}"
 download "${islArchive}" "https://libisl.sourceforge.io/${islArchive}"
 if [ "${enableWin32}" = "y" ] || [ "${enableWin64}" = "y" ]; then
-	download "${libiconvArchive}" "${gnuMirror}/libiconv/${libiconvArchive}"
+	download "${libiconvArchive}" "${gnuMirror}/libiconv/${libiconvArchive}" "${gnuFallbackMirror}/libiconv/${libiconvArchive}"
 fi
-download "${mpcArchive}" "${gnuMirror}/mpc/${mpcArchive}"
-download "${mpfrArchive}" "${gnuMirror}/mpfr/${mpfrArchive}"
+download "${mpcArchive}" "${gnuMirror}/mpc/${mpcArchive}" "${gnuFallbackMirror}/mpc/${mpcArchive}"
+download "${mpfrArchive}" "${gnuMirror}/mpfr/${mpfrArchive}" "${gnuFallbackMirror}/mpfr/${mpfrArchive}"
 download "${newlibArchive}" "https://sourceware.org/pub/newlib/${newlibArchive}"
 if [ "${enableWin32}" = "y" ]; then
 	download "${pythonArchiveWin32}" "https://www.nuget.org/api/v2/package/pythonx86/${pythonVersion}"
