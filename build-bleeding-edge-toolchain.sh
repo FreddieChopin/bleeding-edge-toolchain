@@ -15,7 +15,7 @@ set -eu
 # https://www.gnu.org/software/binutils/
 binutilsVersion="2.47"
 # https://libexpat.github.io/
-expatVersion="2.8.2"
+expatVersion="2.11.0"
 # https://gcc.gnu.org/
 gccVersion="15.1.0"
 # https://sourceware.org/gdb/

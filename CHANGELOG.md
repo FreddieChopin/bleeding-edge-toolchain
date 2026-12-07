@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Updated binutils to version 2.47.
+- Updated expat to version 2.11.
 
 [260716](https://github.com/FreddieChopin/bleeding-edge-toolchain/compare/260714...260716)
 ------------------------------------------------------------------------------------------
