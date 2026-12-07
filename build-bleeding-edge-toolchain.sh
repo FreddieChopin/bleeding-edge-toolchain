@@ -19,7 +19,7 @@ expatVersion="2.11.0"
 # https://gcc.gnu.org/
 gccVersion="15.1.0"
 # https://sourceware.org/gdb/
-gdbVersion="17.2"
+gdbVersion="18.1"
 # https://gmplib.org/
 gmpVersion="6.3.0"
 # https://libisl.sourceforge.io/
