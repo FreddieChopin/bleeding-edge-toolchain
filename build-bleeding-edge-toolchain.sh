@@ -13,7 +13,7 @@
 set -eu
 
 # https://www.gnu.org/software/binutils/
-binutilsVersion="2.46.1"
+binutilsVersion="2.47"
 # https://libexpat.github.io/
 expatVersion="2.8.2"
 # https://gcc.gnu.org/

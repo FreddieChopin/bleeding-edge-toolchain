@@ -3,6 +3,13 @@ Change Log
 
 All notable changes to this project will be documented in this file.
 
+[Unreleased](https://github.com/FreddieChopin/bleeding-edge-toolchain/compare/260716...HEAD)
+--------------------------------------------------------------------------------------------
+
+### Changed
+
+- Updated binutils to version 2.47.
+
 [260716](https://github.com/FreddieChopin/bleeding-edge-toolchain/compare/260714...260716)
 ------------------------------------------------------------------------------------------
 
