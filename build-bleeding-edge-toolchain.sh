@@ -760,17 +760,29 @@ fi
 messageA "Download"
 mkdir -p "${sources}"
 cd "${sources}"
+# download <archive> <url> [<url> ...]
+# Tries each URL in order until one succeeds. A partially downloaded file is
+# resumed from the next URL, so all URLs must point to the same archive.
 download() {
-	ret=0
 	if [ ! -f "${1}_downloaded" ]; then
-		messageB "Downloading ${1}"
-		curl -L -o "${1}" -C - --connect-timeout 30 -Y 1024 -y 30 "${2}" || ret="${?}"
-		if [ "${ret}" -eq 33 ]; then
-			echo 'This happens if the file is complete, continuing...'
-		elif [ "${ret}" -ne 0 ]; then
-			exit "${ret}"
-		fi
-		touch "${1}_downloaded"
+		archive="${1}"
+		shift
+		ret=1
+		for url in "${@}"; do
+			ret=0
+			messageB "Downloading ${archive} from ${url}"
+			curl -L -f -o "${archive}" -C - --connect-timeout 30 -Y 1024 -y 30 "${url}" || ret="${?}"
+			if [ "${ret}" -eq 33 ]; then
+				echo 'This happens if the file is complete, continuing...'
+				ret=0
+			fi
+			if [ "${ret}" -eq 0 ]; then
+				touch "${archive}_downloaded"
+				return 0
+			fi
+			echo "Downloading ${archive} from ${url} failed with exit code ${ret}"
+		done
+		exit "${ret}"
 	fi
 }
 download "${binutilsArchive}" "${gnuMirror}/binutils/${binutilsArchive}"
