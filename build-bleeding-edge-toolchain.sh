@@ -33,7 +33,7 @@ mpfrVersion="4.2.2"
 # https://sourceware.org/newlib/
 newlibVersion="4.6.0.20260123"
 # https://www.python.org/
-pythonVersion="3.14.6"
+pythonVersion="3.15.2"
 # https://zlib.net/
 zlibVersion="1.3.2"
 
