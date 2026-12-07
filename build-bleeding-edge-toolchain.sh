@@ -35,7 +35,7 @@ newlibVersion="4.6.0.20260123"
 # https://www.python.org/
 pythonVersion="3.15.2"
 # https://zlib.net/
-zlibVersion="1.3.2"
+zlibVersion="1.4"
 
 top="$(pwd)"
 buildNative="buildNative"

@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - Updated gdb to version 18.1.
 - Updated expat to version 2.11.
 - Updated python to version 3.15.2.
+- Updated zlib to version 1.4.
 
 [260716](https://github.com/FreddieChopin/bleeding-edge-toolchain/compare/260714...260716)
 ------------------------------------------------------------------------------------------
